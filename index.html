@@ -458,6 +458,8 @@
           <option value="UPC">UPC-A</option>
           <option value="ITF14">ITF-14</option>
           <option value="MSI">MSI</option>
+          <option value="codabar">Codabar (library cards)</option>
+          <option value="EPL">Edmonton Public Library (Codabar)</option>
         </select>
       </div>
       <div class="field">
@@ -738,7 +740,21 @@ const BC_HINTS = {
   EAN8: 'Exactly 7 or 8 digits',
   UPC: 'Exactly 11 or 12 digits',
   ITF14: '14 digits',
-  MSI: 'Numbers only'
+  MSI: 'Numbers only',
+  codabar: '0-9 and - $ : / . +, optional A-D start/stop letters (defaults to A)',
+  EPL: 'Your 14-digit library card number (A is added to each end automatically)'
+};
+
+// Preset entries that map to a real JsBarcode format and adjust the value
+const BC_PRESETS = {
+  EPL: {
+    format: 'codabar',
+    // EPL cards use A as both start and stop character: A21221019872644A
+    transform: v => {
+      const digits = v.toUpperCase().replace(/^A/, '').replace(/A$/, '');
+      return 'A' + digits + 'A';
+    }
+  }
 };
 
 let bcDebounce;
@@ -759,8 +775,9 @@ function generateBarcode() {
   clearTimeout(bcDebounce);
   bcDebounce = setTimeout(() => {
     try {
-      JsBarcode('#bc-svg', val, {
-        format: fmt,
+      const preset = BC_PRESETS[fmt];
+      JsBarcode('#bc-svg', preset ? preset.transform(val) : val, {
+        format: preset ? preset.format : fmt,
         width: 2,
         height: 100,
         displayValue: true,
