@@ -1,4 +1,4 @@
-const CACHE = 'quicher-v4';
+const CACHE = 'quicher-v5';
 const ASSETS = [
   './',
   './index.html',

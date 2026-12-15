@@ -749,6 +749,7 @@ const BC_HINTS = {
 const BC_PRESETS = {
   EPL: {
     format: 'codabar',
+    showFullText: true,
     // EPL cards use A as both start and stop character: A21221019872644A
     transform: v => {
       const digits = v.toUpperCase().replace(/^A/, '').replace(/A$/, '');
@@ -776,7 +777,8 @@ function generateBarcode() {
   bcDebounce = setTimeout(() => {
     try {
       const preset = BC_PRESETS[fmt];
-      JsBarcode('#bc-svg', preset ? preset.transform(val) : val, {
+      const encoded = preset ? preset.transform(val) : val;
+      const opts = {
         format: preset ? preset.format : fmt,
         width: 2,
         height: 100,
@@ -785,7 +787,10 @@ function generateBarcode() {
         lineColor: '#000000',
         margin: 16,
         fontSize: 16
-      });
+      };
+      // Codabar hides its start/stop letters in the caption; presets can opt to show them
+      if (preset && preset.showFullText) opts.text = encoded;
+      JsBarcode('#bc-svg', encoded, opts);
       output.style.display = 'block';
       btns.style.display = 'flex';
     } catch(e) {
