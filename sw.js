@@ -1,13 +1,13 @@
-const CACHE = 'quicher-v2';
+const CACHE = 'quicher-v3';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/js/qrcode.min.js',
-  '/js/jsbarcode.all.min.js',
-  '/js/jsqr.js',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './js/qrcode.min.js',
+  './js/jsbarcode.all.min.js',
+  './js/jsqr.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', e => {

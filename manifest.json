@@ -2,7 +2,7 @@
   "name": "Quicher",
   "short_name": "Quicher",
   "description": "QR code and barcode generator and scanner",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#1a1a2e",
   "theme_color": "#e94560",

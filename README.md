@@ -2,7 +2,7 @@
 
 A QR code and barcode toolchest that runs entirely in the browser. No ads, no tracking, no paywalls, no uploads. Installable as a PWA so it works on desktop and phone, online or off.
 
-Live at [qr.puncraft.ca](https://qr.puncraft.ca).
+Live at [puncraft.ca/quicher](https://puncraft.ca/quicher/).
 
 ## Why the name
 
